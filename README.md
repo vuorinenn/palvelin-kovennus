@@ -26,3 +26,16 @@ Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
 - **Yksi totuus:** repositorio on ainoa paikka, jossa asetukset määritellään.
 - **Ansible-moduulit:** (`package`, `file` , `service`).
 
+## Rakenne
+
+```
+.
+├── ansible.cfg      # Ansible-projektin asetustiedosto
+├── hosts.ini        # inventory
+├── site.yml         # pääplaybook, kutsuu roolit
+└── roles/           # roolit
+    ├── fail2ban/
+    ├── firewall/tasks/
+    ├── sshd/
+    └── updates/
+```
