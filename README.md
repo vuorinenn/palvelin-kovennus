@@ -32,7 +32,7 @@ Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
 .
 ├── ansible.cfg      # Ansible-projektin asetustiedosto
 ├── hosts.ini        # inventory
-├── site.yml         # pääplaybook, kutsuu roolit
+├── site.yml         # playbook, kutsuu roolit
 └── roles/           # roolit
     ├── fail2ban/
     ├── firewall/tasks/
