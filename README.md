@@ -12,9 +12,18 @@ Kurssin loppuprojekti.
 
 Projekti käyttää herra–orja-mallia: **herra** ajaa Ansiblen ja **orja** on kone, joka koventuu.
 
-- Debian -kone (HUOM! Tämä testaus kannattaa tehdä testikoneella, koska playbookin ajaminen muuttaa palomuuria ja SSH-asetuksia).
+Herra:
+
+- Debian -kone
 - git, ansible ja sudo -oikeudet.
 - Toimiva SSH-avainkirjautuminen ennen ajoa.
+- Verkkoyhteys orjaan.
+
+Orja:
+
+- Tyhjä Debian kone
+
+
 
 ## Projekti
 Täman kurssin loppuprojektin aiheena on luoda Ansible-moduuli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuuri, SSH -kovennus, fail2ban ja automaattiset tietoturvapäivitykset.
@@ -43,7 +52,7 @@ Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
 ├── site.yml         # playbook, kutsuu roolit
 └── roles/           # roolit
     ├── fail2ban/
-    ├── firewall/tasks/
+    ├── firewall/
     ├── sshd/
     └── updates/
 ```
