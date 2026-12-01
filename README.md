@@ -8,6 +8,12 @@ Kurssin loppuprojekti.
 
 **Työskentelyaika:** 1.12.2026 - 2.12.2026
 
+**Vaatimukset testaukseen:**
+
+- Debian -kone (HUOM! Tämä testaus kannattaa tehdä testikoneella. koska playbookin ajaminen muuttaa palomuuria ja SSH-asetuksia).
+- git, ansible ja sudo -oikeudet.
+- Toimiva SSH-avainkirjautuminen ennen ajoa.
+
 ## Projekti
 Täman kurssin loppuprojektin aiheena on luoda Ansible-moduuli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuuri, SSH -kovennus, fail2ban ja automaattiset tietoturvapäivitykset.
 Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
