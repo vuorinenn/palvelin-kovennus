@@ -4,7 +4,7 @@ Kurssin loppuprojekti.
 
 **Aihe:** Ansible-moduli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla.
 
-**Tekijät:** _[Mikael Vuorinen](github.com/vuorinenn)_ ja _[Alvar Manfe](https://github.com/alvarmanfe)_.
+**Tekijät:** _[Mikael Vuorinen](https://github.com/vuorinenn)_ ja _[Alvar Manfe](https://github.com/alvarmanfe)_.
 
 **Työskentelyaika:** 1.12.2026 - 2.12.2026
 
