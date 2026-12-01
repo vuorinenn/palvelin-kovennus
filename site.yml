@@ -1,0 +1,7 @@
+- hosts: palvelimet
+  become: true
+  roles:
+    - firewall
+    - fail2ban
+    - updates
+    - sshd

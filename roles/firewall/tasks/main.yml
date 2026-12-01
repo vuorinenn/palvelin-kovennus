@@ -1,0 +1,15 @@
+- name: Install ufw
+  apt:
+    name: ufw
+    state: present
+    update_cache: true
+- name: Allow SSH before enabling firewall
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+- name: Deny other incoming traffic and enable ufw
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

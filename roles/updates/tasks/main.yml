@@ -1,0 +1,16 @@
+- name: Install unattended-upgrades
+  apt:
+    name: unattended-upgrades
+    state: present
+- name: Enable automatic security updates
+  copy:
+    src: 20auto-upgrades
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: "0644"
+- name: Start unattended-upgrades
+  service:
+    name: unattended-upgrades
+    state: started
+    enabled: true
