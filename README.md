@@ -24,5 +24,5 @@ Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
 - **Idempotentti:** playbookin voi ajaa useasti. Toisella ajolla `changed=0`.
 - **Infra koodina:**
 - **Yksi totuus:** repositorio on ainoa paikka, jossa asetukset määritellään.
-- **Ansible-moduulit, ei shell-skriptejä:** (`apt`, `file` , `service`).
+- **Ansible-moduulit:** (`apt`, `file` , `service`).
 
