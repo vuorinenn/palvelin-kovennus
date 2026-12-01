@@ -1,11 +1,16 @@
-# palvelin-kovennus
+# Palvelin-kovennus
 
 Kurssin loppuprojekti.
 
-Tekijät: _Vuorinen Mikael_ ja _Manfè Alvar_.
+**Aihe:** Ansible-moduli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla.
 
-## Aihe
+**Tekijät:** _[Mikael Vuorinen](github.com/vuorinenn)_ ja _[Alvar Manfe](https://github.com/alvarmanfe)_.
+
+**Työskentelyaika:** 1.12.2026 - 2.12.2026
+
+## Projekti
 Täman kurssin loppuprojektin aiheena on luoda Ansible-moduuli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuuri, SSH -kovennus, fail2ban ja automaattiset tietoturvapäivitykset.
+Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
 
 | Rooli | Mitä se tekee |
 |---|---|
