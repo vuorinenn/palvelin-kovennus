@@ -4,6 +4,7 @@ Kurssin loppuprojekti.
 
 Tekijät: _Vuorinen Mikael_ ja _Manfè Alvar_.
 
+## Aihe
 Täman kurssin loppuprojektin aiheena on luoda Ansible-moduuli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuuri, SSH -kovennus, fail2ban ja automaattiset tietoturvapäivitykset.
 
 | Rooli | Mitä se tekee |
