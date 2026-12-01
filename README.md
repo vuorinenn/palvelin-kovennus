@@ -10,7 +10,9 @@ Kurssin loppuprojekti.
 
 **Vaatimukset testaukseen:**
 
-- Debian -kone (HUOM! Tämä testaus kannattaa tehdä testikoneella. koska playbookin ajaminen muuttaa palomuuria ja SSH-asetuksia).
+Projekti käyttää herra–orja-mallia: **herra** ajaa Ansiblen ja **orja** on kone, joka koventuu.
+
+- Debian -kone (HUOM! Tämä testaus kannattaa tehdä testikoneella, koska playbookin ajaminen muuttaa palomuuria ja SSH-asetuksia).
 - git, ansible ja sudo -oikeudet.
 - Toimiva SSH-avainkirjautuminen ennen ajoa.
 
