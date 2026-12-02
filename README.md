@@ -85,7 +85,7 @@ sudo fail2ban-client set sshd unbanip HERRAN_IP
 ## Periaatteet
 
 - **Idempotentti:** playbookin voi ajaa useasti. Toisella ajolla changed=0.
-- **Infra koodina:** [...]
+- **Infra koodina:** Kirjoitimme rivit roles/ -kansion tiedostoihin. Ne ovat nyt tässä GitHub repossa. Komento ansible-playbook site.yml -K vei ne orjalle.
 - **Yksi totuus:** repositorio on ainoa paikka, jossa asetukset määritellään.
 - **Package-file-service:** jokainen rooli asentaa paketin, kopioi asetustiedoston ja käynnistää palvelun. Handler käynnistää palvelun uudelleen vain, kun asetus muuttuu.
 
