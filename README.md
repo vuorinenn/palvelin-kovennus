@@ -5,7 +5,7 @@ Ansible-moduli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuu
 <img width="1004" height="255" alt="image" src="https://github.com/user-attachments/assets/ed7431ca-7ab9-48fc-bdc6-5d88fa49c329" />
 
 
-Tekijät: [Mikael Vuorinen](https://github.com/vuorinenn) ja [Alvar Manfe](https://github.com/alvarmanfe). Kurssin Palvelinten hallinta loppuprojekti, 1.–2.12.2026.
+Tekijät: [Mikael Vuorinen](https://github.com/vuorinenn) ja [Alvar Manfé](https://github.com/alvarmanfe). Kurssin Palvelinten hallinta loppuprojekti, 1.–2.12.2026.
 
 ## Mitä moduli tekee
 
