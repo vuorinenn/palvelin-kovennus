@@ -112,5 +112,6 @@ GNU General Public License v3.0
 - Karvinen, T. 2026. Palvelinten hallinta. https://terokarvinen.com/palvelinten-hallinta/
 - Karvinen, T. 2026. Apache installed with Ansible - quick notes. https://terokarvinen.com/apache-ansible/
 - Ansible Community Documentation. https://docs.ansible.com/
-- [...]
+- jail.conf(5). Fail2ban-manuaalisivu. Luettavissa komennolla `man jail.conf`. Luettu 2.12.2026.
+- sshd_config(5). OpenSSH-manuaalisivu. Luettavissa komennolla `man sshd_config`. Luettu 2.12.2026.
 - Claude (Anthropic), keskustelut 25.11.–2.12.2026. Kysytty ohjeita projektin rakenteeseen, roolien koodiin ja komentoihin.
