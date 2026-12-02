@@ -1,47 +1,92 @@
 # Palvelin-kovennus
 
-Kurssin loppuprojekti.
+Ansible-moduli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuuri, SSH-kovennus, fail2ban ja automaattiset tietoturvapäivitykset.
 
-**Aihe:** Ansible-moduli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla.
+![Fail2ban bannasi herran IP-osoitteen](KUVA)
 
-**Tekijät:** _[Mikael Vuorinen](https://github.com/vuorinenn)_ ja _[Alvar Manfe](https://github.com/alvarmanfe)_.
+Tekijät: [Mikael Vuorinen](https://github.com/vuorinenn) ja [Alvar Manfe](https://github.com/alvarmanfe). Kurssin Palvelinten hallinta loppuprojekti, 1.–2.12.2026.
 
-**Työskentelyaika:** 1.12.2026 - 2.12.2026
-
-**Vaatimukset testaukseen:**
-
-Projekti käyttää herra–orja-mallia: **herra** ajaa Ansiblen ja **orja** on kone, joka koventuu.
-
-Herra:
-
-- Debian -kone
-- git, ansible ja sudo -oikeudet.
-- Toimiva SSH-avainkirjautuminen ennen ajoa.
-- Verkkoyhteys orjaan.
-
-Orja:
-
-- Tyhjä Debian kone
-
-
-
-## Projekti
-Täman kurssin loppuprojektin aiheena on luoda Ansible-moduuli, joka koventaa tyhjän Debian-palvelimen yhdellä ajolla: palomuuri, SSH -kovennus, fail2ban ja automaattiset tietoturvapäivitykset.
-Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
+## Mitä moduli tekee
 
 | Rooli | Mitä se tekee |
 |---|---|
-| `ufw` | Asentaa palomuurin, estää oletuksena sisääntulevan liikenteen ja sallii SSH:n (portti 22) |
-| `sshd` | Kovettaa SSH-palvelimen: estää salasanakirjautumisen ja root-kirjautumisen |
-| `fail2ban` | Bannaa IP-osoitteet, jotka yrittävät SSH-kirjautumista toistuvasti väärin (Brute Force) |
-| `unattended_upgrades` | Asentaa tietoturvapäivitykset automaattisesti |
+| firewall | Asentaa palomuurin (ufw), estää oletuksena sisääntulevan liikenteen ja sallii SSH:n (portti 22) |
+| fail2ban | Bannaa IP-osoitteet, jotka yrittävät SSH-kirjautumista toistuvasti väärin (brute force) |
+| updates | Asentaa tietoturvapäivitykset automaattisesti (unattended-upgrades) |
+| sshd | Kovettaa SSH-palvelimen: estää salasanakirjautumisen ja root-kirjautumisen |
+
+## Vaatimukset
+
+Projekti käyttää herra–orja-mallia: herra ajaa Ansiblen ja orja on kone, joka koventuu.
+
+**Herra:**
+- Debian-kone
+- git, ansible ja sudo-oikeudet
+- verkkoyhteys orjaan
+
+**Orja:**
+- tyhjä Debian 13 -kone
+- SSH-palvelin asennettuna (`sudo apt-get install openssh-server`)
+- käyttäjä, jolla on sudo-oikeudet
+- herran julkinen avain kopioituna orjalle (`ssh-copy-id käyttäjä@ORJAN_IP`)
+
+## Käyttöönotto
+
+```
+git clone https://github.com/vuorinenn/palvelin-kovennus.git
+cd palvelin-kovennus
+```
+
+Vaihda `hosts.ini`-tiedostoon oman orjasi IP-osoite ja käyttäjänimi:
+
+```
+[palvelimet]
+orja ansible_host=ORJAN_IP ansible_user=KÄYTTÄJÄ
+```
+
+Aja playbook. `-K` kysyy orjan sudo-salasanan:
+
+```
+ansible-playbook site.yml -K
+```
+
+**Huom:** sshd-rooli estää salasanakirjautumisen, joten varmista ennen ajoa, että avainkirjautuminen orjalle toimii.
+
+## Testaus
+
+Toinen ajo ei muuta mitään (`changed=0`):
+```
+ansible-playbook site.yml -K
+```
+
+Salasanakirjautuminen on estetty:
+```
+ssh -o PubkeyAuthentication=no käyttäjä@ORJAN_IP
+# Permission denied (publickey)
+```
+
+Palomuuri ja fail2ban orjalla:
+```
+sudo ufw status
+sudo fail2ban-client status sshd
+```
+
+Fail2ban-demo: herralta toistuvat kirjautumisyritykset olemattomalla käyttäjällä, jonka jälkeen herran IP bannataan:
+```
+for i in 1 2 3 4 5 6 7; do ssh -o BatchMode=yes -o ConnectTimeout=3 eiole@ORJAN_IP; done
+```
+
+Bannin purku orjan omalla konsolilla:
+```
+sudo fail2ban-client set sshd unbanip HERRAN_IP
+```
 
 ## Periaatteet
 
-- **Idempotentti:** playbookin voi ajaa useasti. Toisella ajolla `changed=0`.
-- **Infra koodina:**
+- **Idempotentti:** playbookin voi ajaa useasti. Toisella ajolla changed=0.
+- **Infra koodina:** [...]
 - **Yksi totuus:** repositorio on ainoa paikka, jossa asetukset määritellään.
-- **Ansible-moduulit:** (`package`, `file` , `service`).
+- **Package-file-service:** jokainen rooli asentaa paketin, kopioi asetustiedoston ja käynnistää palvelun. Handler käynnistää palvelun uudelleen vain, kun asetus muuttuu.
 
 ## Rakenne
 
@@ -50,9 +95,21 @@ Demomme aikana esitetään kuinka fail2ban bannaa IP ositteen livenä.
 ├── ansible.cfg      # Ansible-projektin asetustiedosto
 ├── hosts.ini        # inventory
 ├── site.yml         # playbook, kutsuu roolit
-└── roles/           # roolit
-    ├── fail2ban/
+└── roles/
     ├── firewall/
-    ├── sshd/
-    └── updates/
+    ├── fail2ban/
+    ├── updates/
+    └── sshd/
 ```
+
+## Lisenssi
+
+GNU General Public License v3.0
+
+## Lähteet
+
+- Karvinen, T. 2026. Palvelinten hallinta. https://terokarvinen.com/palvelinten-hallinta/
+- Karvinen, T. 2026. Apache installed with Ansible - quick notes. https://terokarvinen.com/apache-ansible/
+- Ansible Community Documentation. https://docs.ansible.com/
+- [...]
+- Claude (Anthropic), keskustelut 25.11.–2.12.2026. Kysytty ohjeita projektin rakenteeseen, roolien koodiin ja komentoihin.
